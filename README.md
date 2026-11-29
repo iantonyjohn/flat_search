@@ -35,7 +35,7 @@ Open <http://127.0.0.1:8000>. Use an HTTP server rather than opening `index.html
 
 ## Generate real commute-scored candidates
 
-1. Create a free account at [openrouteservice](https://openrouteservice.org/) and obtain an API key. Check your account's current free quota. This project never makes paid requests or needs an OpenAI key.
+1. Create a free [HeiGIT account](https://account.heigit.org/) for openrouteservice, complete email verification if requested, and use the dashboard's **Copy** button to obtain the full API key. Do not copy the masked display text. Check your account's current free quota. This project never makes paid requests or needs an OpenAI key.
 2. In the app, change **Office settings** if necessary and select **Download config**. Save `config.local.json` in the repository root, or use the tracked `config.json` defaults. Download reads the current form; tap **Save offices** separately to persist it on your phone.
 3. Install the Python dependencies in a local virtual environment:
 
@@ -44,7 +44,13 @@ Open <http://127.0.0.1:8000>. Use an HTTP server rather than opening `index.html
    .\.venv\Scripts\python -m pip install -r requirements.txt
    ```
 
-4. Set the key privately in this terminal. PowerShell's masked prompt avoids writing it to command history:
+4. Copy `.env.example` to `.env` if `.env` does not already exist. In your editor, replace `paste_your_ors_key_here` with the full key and save. The real `.env` is Git-ignored and excluded from the Pages artifact. Then run:
+
+   ```powershell
+   .\.venv\Scripts\python generate_apartments.py --config config.json
+   ```
+
+   Alternatively, keep the key only in this terminal session. An environment variable takes precedence over `.env`. PowerShell's masked prompt avoids writing it to command history:
 
    ```powershell
    $orsSecret = Read-Host 'ORS API key' -AsSecureString
@@ -53,7 +59,7 @@ Open <http://127.0.0.1:8000>. Use an HTTP server rather than opening `index.html
    Remove-Item Env:ORS_API_KEY
    ```
 
-   Use `--config config.local.json` for downloaded settings. Never commit the key, put it in the frontend, or send it in chat. `config.local.json`, `.env*`, backups, and `.cache/` are ignored by Git.
+   Use `--config config.local.json` for downloaded settings. Never commit the key, put it in the frontend, or send it in chat. `config.local.json`, `.env` (but not the empty `.env.example` template), backups, and `.cache/` are ignored by Git.
 
 5. Inspect `data/apartments.geojson` and `data/zone.geojson`. Commit those files and push to `main` to update the hosted app. If changing the shared default offices, also update `config.json`; browser-saved settings take precedence on each device.
 

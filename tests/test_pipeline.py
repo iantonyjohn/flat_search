@@ -1,7 +1,11 @@
 import copy
+import os
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 from shapely.geometry import Polygon, mapping
-from generate_apartments import acceptable, extract_candidates, generate, score_candidates, validate_config
+from generate_apartments import acceptable, extract_candidates, generate, load_api_key, score_candidates, validate_config
 
 CONFIG = {
     "officeA": {"name": "A", "lat": 10.11, "lng": 76.35},
@@ -28,6 +32,25 @@ class FakeClient:
 
 
 class PipelineTests(unittest.TestCase):
+    def test_local_key_loading_preserves_equals_and_environment_precedence(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"ORS_API_KEY": ""}):
+            path = Path(directory) / ".env"
+            path.write_text('# Local settings\nIGNORED=anything\nORS_API_KEY="test-token=="\n', encoding="utf-8")
+            self.assertEqual(load_api_key(path), "test-token==")
+            os.environ["ORS_API_KEY"] = "environment-token"
+            self.assertEqual(load_api_key(path), "environment-token")
+
+    def test_missing_placeholder_and_masked_keys_fail_without_disclosing_values(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"ORS_API_KEY": ""}):
+            path = Path(directory) / ".env"
+            with self.assertRaisesRegex(ValueError, "not configured"):
+                load_api_key(path)
+            for invalid in ("paste_your_ors_key_here", "secret***masked", "secret with spaces"):
+                path.write_text(f"ORS_API_KEY={invalid}\n", encoding="utf-8")
+                with self.assertRaises(ValueError) as error:
+                    load_api_key(path)
+                self.assertNotIn(invalid, str(error.exception))
+
     def test_limits_use_seconds_without_rounding(self):
         self.assertTrue(acceptable([600, 900], 15, 5))
         self.assertFalse(acceptable([600, 900.01], 15, 5))

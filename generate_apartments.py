@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate inbound, balanced-commute apartment candidates from ORS and OSM.
 
-The API key is read only from ORS_API_KEY. It is never written to the output,
-cache, logs, command line, or website. Run --help for configuration options.
+The API key is read from ORS_API_KEY in the environment or the local .env file.
+It is never written to output, cache, logs, command line, or website.
+Run --help for configuration options.
 """
 from __future__ import annotations
 
@@ -23,10 +24,30 @@ from shapely import make_valid
 from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent
-ORS_URL = "https://api.openrouteservice.org/v2"
+ORS_URL = "https://api.heigit.org/openrouteservice/v2"
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 PROFILES = {"driving-car", "cycling-regular", "foot-walking"}
 USER_AGENT = "BetweenApartmentFinder/1.0 (+https://github.com/iantonyjohn/flat_search)"
+
+
+def load_api_key(env_path=None):
+    """Read only the known ORS variable; never execute or print file contents."""
+    key = os.environ.get("ORS_API_KEY", "").strip()
+    if not key:
+        path = Path(env_path) if env_path is not None else ROOT / ".env"
+        if path.is_file():
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                name, separator, value = line.strip().partition("=")
+                if separator and name.strip() == "ORS_API_KEY":
+                    key = value.strip()
+                    if len(key) >= 2 and key[0] == key[-1] and key[0] in ("'", '"'):
+                        key = key[1:-1].strip()
+                    break
+    if not key or key == "paste_your_ors_key_here":
+        raise ValueError("ORS key is not configured. Copy your key from https://account.heigit.org/ into ORS_API_KEY in the local .env file, or set the environment variable. Never put it in config.json or chat.")
+    if any(character.isspace() for character in key) or "*" in key:
+        raise ValueError("The ORS key contains whitespace or masking characters. Use the dashboard's Copy button to copy the full key; the value has not been logged.")
+    return key
 
 
 def finite_number(value):
@@ -248,9 +269,7 @@ def main(argv=None):
         config = validate_config(json.loads(args.config.read_text(encoding="utf-8-sig")))
         if args.max_candidates < 1:
             raise ValueError("--max-candidates must be positive.")
-        key = os.environ.get("ORS_API_KEY", "").strip()
-        if not key:
-            raise ValueError("ORS_API_KEY is not set. Create a free openrouteservice account and set the key in your local environment. Never put it in config.json or the website.")
+        key = load_api_key()
         apartments, boundary = generate(APIClient(key, args.cache_dir, args.refresh), config, args.max_candidates)
         # No output is replaced until all network calls and validations succeed.
         atomic_json(args.output_dir / "zone.geojson", boundary)
