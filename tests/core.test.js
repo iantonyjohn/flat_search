@@ -26,6 +26,16 @@ test('new routing results retain phone notes while updating commute estimates', 
   assert.equal(merged[0].properties.notes, 'Flood history checked');
   assert.equal(merged[0].properties.status, 'shortlisted');
   assert.equal(merged[0].properties.commuteA, 10);
+  assert.equal(merged[1].properties.commuteA, null);
+  assert.equal(merged[1].properties.commuteB, null);
+});
+
+test('visited candidates absent from a refreshed dataset keep notes but lose old scores', () => {
+  const visited = fixture('osm:way:retired', { notes: 'Keep this contact', commuteA: 12, commuteB: 13 });
+  const result = mergeFeatures([], [visited]);
+  assert.equal(result[0].properties.notes, 'Keep this contact');
+  assert.equal(result[0].properties.commuteA, null);
+  assert.equal(result[0].properties.commuteB, null);
 });
 
 test('CSV escapes quotes, newlines, commas and spreadsheet formulas', () => {

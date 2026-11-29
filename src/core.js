@@ -48,7 +48,7 @@ export function mergeFeatures(base, local) {
     result.set(feature.properties.id, previous ? {
       ...previous,
       properties: { ...feature.properties, source: previous.properties.source, commuteA: previous.properties.commuteA, commuteB: previous.properties.commuteB },
-    } : feature);
+    } : { ...feature, properties: { ...feature.properties, commuteA: null, commuteB: null } });
   }
   return [...result.values()];
 }
