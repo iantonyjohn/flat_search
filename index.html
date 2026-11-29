@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123e3a">
+  <meta name="description" content="Find a fair commute. A private, local-first apartment field notebook for Ernakulam.">
+  <title>Between · Ernakulam apartment finder</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/leaflet.js" defer></script>
+  <script src="./src/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Between home"><span class="brand-mark" aria-hidden="true">b<span>•</span></span><span>between<span class="brand-caption">ERNAKULAM APARTMENT FINDER</span></span></a>
+    <div class="top-actions"><span class="local-badge" id="save-state">Saved on this device</span><button class="icon-button" id="settings-button" aria-label="Office settings">⚙ <span>Set offices</span></button></div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Apartment notebook">
+      <div class="intro"><p class="eyebrow">TWO OFFICES. ONE PLACE TO CALL HOME.</p><h1>Meet in the middle.</h1><p class="muted">A fair commute. A neighbourhood you love.<br>Your next home, one visit at a time.</p></div>
+      <button id="commute-settings" class="commute-card" aria-label="Configure your two office locations">
+        <span class="office-row"><span class="office-letter">A</span><span id="office-a-name">Set your first office</span><span class="office-end">Office A</span></span>
+        <span class="office-connector"></span>
+        <span class="office-row"><span class="office-letter office-b">B</span><span id="office-b-name">Set your second office</span><span class="office-end">Office B</span></span>
+        <span class="commute-limits"><span><strong id="cap-label">15 min</strong> free-flow cap</span><span><strong id="fairness-label">5 min</strong> max difference</span></span>
+      </button>
+      <div class="section-heading"><h2>Your field notebook</h2><span class="count-badge" id="total-count">0 places</span></div>
+      <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search places or notes" aria-label="Search places or notes"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by visit status">
+        <button data-status="all" aria-pressed="true">All <span>0</span></button>
+        <button data-status="to_visit" aria-pressed="false">To visit <span>0</span></button>
+        <button data-status="shortlisted" aria-pressed="false">Shortlist <span>0</span></button>
+        <button data-status="follow_up" aria-pressed="false">Follow-up <span>0</span></button>
+        <button data-status="rejected" aria-pressed="false">Rejected <span>0</span></button>
+      </div>
+      <div class="list-toolbar"><span id="results-count" aria-live="polite">No places yet</span><label>Sort <select id="sort" aria-label="Sort apartments"><option value="balanced">Best commute</option><option value="nearest">Nearest to me</option><option value="rent">Lowest rent</option></select></label></div>
+      <div id="property-list" class="property-list"></div>
+      <div class="notebook-footer"><button id="backup-button">Export / import</button><span>Private notes · stored locally</span></div>
+    </aside>
+    <section class="map-section" aria-label="Apartment map">
+      <div id="map" aria-label="Map of apartments in Ernakulam"></div>
+      <div class="map-heading"><span class="map-heading-icon" aria-hidden="true">⌖</span><span><strong>Ernakulam, Kerala</strong><small id="map-subtitle">Find your in-between</small></span></div>
+      <div class="map-tools"><button id="fit-map" class="map-tool" aria-label="Show all places" title="Show all places">⌗</button><button id="gps-button" class="map-tool" aria-label="Start live location" title="Live location">◎</button></div>
+      <div class="map-bottom"><div class="map-legend"><span><i class="dot to_visit"></i>To visit</span><span><i class="dot shortlisted"></i>Shortlisted</span><span><i class="dot follow_up"></i>Follow-up</span><span><i class="dot rejected"></i>Rejected</span></div><div class="add-actions"><button id="add-map" class="secondary">＋ Add on map</button><button id="drop-pin" class="primary">⌖ Drop pin here</button></div></div>
+      <div id="pin-mode" class="pin-mode" hidden>Tap the map to add a property. <button id="cancel-pin">Cancel</button></div>
+    </section>
+  </main>
+  <nav class="mobile-tabs" aria-label="View"><button id="map-tab" aria-pressed="false">⌖ Map</button><button id="list-tab" aria-pressed="true">☷ Notebook</button><button id="mobile-add">＋ Add pin</button></nav>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="fatal">Enable JavaScript to use the map and save field notes.</p></noscript>
+
+  <dialog id="editor" class="sheet">
+    <form id="property-form">
+      <div class="sheet-header"><div><p class="eyebrow" id="editor-source">FIELD NOTE</p><h2 id="editor-title">Property details</h2></div><button type="button" class="close" data-close="editor" aria-label="Close property editor">×</button></div>
+      <div class="sheet-content">
+        <div class="commute-summary" id="editor-commute"></div>
+        <div class="navigation-links"><a id="navigate" class="primary" target="_blank" rel="noopener">Navigate</a><a id="osmand" class="secondary" target="_blank" rel="noopener">OsmAnd</a><a id="call" class="secondary" hidden>Call contact</a></div>
+        <p class="small muted" id="editor-coordinates"></p>
+        <label>Property name<input name="name" maxlength="200" required placeholder="Building or apartment name"></label>
+        <fieldset class="status-fieldset"><legend>Visit status</legend><div class="status-options" id="status-options"></div></fieldset>
+        <div class="form-grid"><label>Contact name<input name="contact" maxlength="200" autocomplete="off" placeholder="Owner or caretaker"></label><label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="off" placeholder="+91"></label></div>
+        <div class="form-grid"><label>BHK<select name="bhk"><option value="">Not recorded</option><option>1 RK</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4+ BHK</option></select></label><label>Monthly rent (₹)<input name="rent" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 18000"></label><label>Deposit (₹)<input name="deposit" type="number" min="0" step="1" inputmode="numeric"></label><label>Monthly maintenance (₹)<input name="maintenance" type="number" min="0" step="1" inputmode="numeric"></label></div>
+        <details open><summary>Check the essentials</summary><div class="form-grid essentials"><label>Water supply<select name="water"><option value="">Not checked</option><option>KWA</option><option>Borewell</option><option>KWA + borewell</option><option>Tanker</option><option>Other</option></select></label><label>Parking<select name="parking"><option value="">Not checked</option><option>Covered car + two-wheeler</option><option>Covered car</option><option>Covered two-wheeler</option><option>Open parking</option><option>No parking</option></select></label><label>Flood / waterlogging<select name="flood"><option value="">Not checked</option><option>No history reported</option><option>Waterlogging reported</option><option>Flooding reported</option><option>Needs verification</option></select></label><label>Owner / brokerage<select name="brokerage"><option value="">Not checked</option><option>Direct owner</option><option>Broker — fee pending</option><option>Broker — fee in notes</option></select></label><label>Plastic waste<select name="plasticWaste"><option value="">Not checked</option><option>Collection available</option><option>Self-managed</option><option>Unavailable</option></select></label><label>Bio waste<select name="bioWaste"><option value="">Not checked</option><option>Collection available</option><option>Composting</option><option>Self-managed</option><option>Unavailable</option></select></label></div></details>
+        <label>Field notes<textarea name="notes" rows="4" maxlength="10000" placeholder="Availability, noise, sunlight, access during monsoon, broker fee…"></textarea></label>
+        <p class="small muted">Notes and contact details stay in this browser. Export a backup before changing devices.</p>
+      </div>
+      <div class="sheet-footer"><span id="edit-save-status" role="status">Changes save when you tap Save.</span><button class="primary" type="submit">Save property</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settings" class="settings-dialog">
+    <form id="settings-form">
+      <div class="sheet-header"><div><p class="eyebrow">YOUR SEARCH AREA</p><h2>Start with your two offices.</h2></div><button type="button" class="close" data-close="settings" aria-label="Close settings">×</button></div>
+      <div class="sheet-content"><p class="muted">Add exact coordinates from a map. The pipeline uses these to discover apartments with a fair commute.</p>
+        <fieldset><legend><span class="office-letter">A</span> First office</legend><label>Office name<input name="officeAName" required maxlength="100" placeholder="e.g. Office A"></label><div class="form-grid"><label>Latitude<input name="officeALat" type="number" min="-90" max="90" step="any" required placeholder="10.0000"></label><label>Longitude<input name="officeALng" type="number" min="-180" max="180" step="any" required placeholder="76.3000"></label></div></fieldset>
+        <fieldset><legend><span class="office-letter office-b">B</span> Second office</legend><label>Office name<input name="officeBName" required maxlength="100" placeholder="e.g. Office B"></label><div class="form-grid"><label>Latitude<input name="officeBLat" type="number" min="-90" max="90" step="any" required placeholder="10.0000"></label><label>Longitude<input name="officeBLng" type="number" min="-180" max="180" step="any" required placeholder="76.3000"></label></div></fieldset>
+        <label>Routing profile<select name="profile"><option value="driving-car">Car (also a rough proxy for two-wheelers)</option><option value="cycling-regular">Bicycle</option><option value="foot-walking">Walking</option></select></label>
+        <div class="form-grid"><label>Free-flow cap (minutes)<input name="maxMinutes" type="number" min="1" max="20" step="1" value="15" required></label><label>Max commute difference<input name="fairnessMinutes" type="number" min="0" max="20" step="1" value="5" required></label></div>
+        <div class="info-note"><strong>Leave room for Kochi traffic.</strong><p>A 15-minute free-flow cap is a planning buffer, not a promise of a 20-minute peak commute. Verify both journeys during office hours. No live traffic or dedicated motorcycle routing.</p></div>
+        <p class="small muted">Saving updates your office pins. To calculate candidates, download the configuration and run the Python pipeline described in the README.</p>
+      </div><div class="sheet-footer"><button id="download-config" type="button" class="secondary">Download config</button><button type="submit" class="primary">Save offices</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="backup" class="settings-dialog compact-dialog">
+    <div class="sheet-header"><div><p class="eyebrow">TAKE YOUR NOTES WITH YOU</p><h2>Keep a copy.</h2></div><button class="close" data-close="backup" aria-label="Close backup">×</button></div>
+    <div class="sheet-content"><p class="muted">JSON is a full, portable backup of your places and office settings. CSV is for comparing properties in a spreadsheet.</p><div class="backup-actions"><button class="primary" id="export-json">Export JSON backup</button><button class="secondary" id="export-csv">Export spreadsheet CSV</button></div><hr><label>Restore a JSON backup<input id="import-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><p class="small muted">Import adds new places and updates matching IDs, including their notes. It does not delete other places. Export a backup first if you want to preserve the current version.</p><p id="import-result" role="status"></p></div>
+  </dialog>
+</body>
+</html>

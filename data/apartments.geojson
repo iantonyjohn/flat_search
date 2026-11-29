@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "state": "not_generated",
+    "message": "Set your offices and run the pipeline to discover commute-scored apartments. You can start adding field pins now.",
+    "attribution": "© OpenStreetMap contributors; routing by openrouteservice",
+    "config": null
+  },
+  "features": []
+}

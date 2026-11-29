@@ -1,0 +1,7 @@
+{
+  "officeA": { "name": "Office A", "lat": 10.109542696070704, "lng": 76.35369480964638 },
+  "officeB": { "name": "Office B", "lat": 10.121548280031245, "lng": 76.39469348487519 },
+  "profile": "driving-car",
+  "maxMinutes": 15,
+  "fairnessMinutes": 5
+}
