@@ -158,17 +158,22 @@ function renderSettings() {
 
 function fitMap() {
   if (!state.map) return;
+  // On mobile the notebook opens first. Leaflet cannot fit bounds into a
+  // hidden, zero-sized map; wait until its tab is actually visible.
+  const size = $('#map').getBoundingClientRect();
+  if (size.width <= 0 || size.height <= 0) { state.needsMapFit = true; return; }
   const points = visibleFeatures().map(f => [...f.geometry.coordinates].reverse());
   if (validConfig(state.config)) points.push(...['officeA', 'officeB'].map(k => [state.config[k].lat, state.config[k].lng]));
   if (state.location) points.push([state.location.lat, state.location.lng]);
   if (points.length) state.map.fitBounds(points, { padding: [65, 100], maxZoom: 15 });
+  state.needsMapFit = false;
 }
 
 function setView(map) {
   document.body.classList.toggle('show-map', map);
   $('#map-tab').setAttribute('aria-pressed', String(map));
   $('#list-tab').setAttribute('aria-pressed', String(!map));
-  if (map && state.map) requestAnimationFrame(() => state.map.invalidateSize());
+  if (map && state.map) requestAnimationFrame(() => { state.map.invalidateSize(); if (state.needsMapFit) fitMap(); });
 }
 function startPinMode() {
   if (!state.map) return toast('Map unavailable. Use “Drop pin here” to add a property from GPS.', true);

@@ -67,9 +67,9 @@ Requests are batched and paced, with bounded retries for temporary errors and a 
 
 The included workflow tests the JavaScript and Python code on pushes to `main`. Deployment is disabled until the repository variable `PAGES_ENABLED` is set to `true`, so a private repository without Pages eligibility still gets passing checks.
 
-In the repository, open **Settings → Pages → Build and deployment → Source → GitHub Actions**. The repository must be eligible for free GitHub Pages (for example, a public repository on GitHub Free). This repository currently starts private, and GitHub reported that its plan does not support Pages. Do not upgrade to a paid plan for this project. Preserve private visibility unless you explicitly choose to make the source and office coordinates public.
+In the repository, open **Settings → Pages → Build and deployment → Source → GitHub Actions**. The repository must be eligible for free GitHub Pages (for example, a public repository on GitHub Free). The owner chose a public repository for free Pages hosting. The source and default office coordinates are public; field notes remain private in the browser. No paid plan is required.
 
-Once eligible, enable Pages and set **Settings → Secrets and variables → Actions → Variables → PAGES_ENABLED** to `true`. Then run **Actions → Test and deploy to GitHub Pages → Run workflow**, or push a commit. Alternatively, `python scripts/github_pages.py --enable` uses the existing Git credential to enable Pages and that variable without printing or saving credentials. It does not change repository visibility or account plans.
+Once eligible, enable Pages and set **Settings → Secrets and variables → Actions → Variables → PAGES_ENABLED** to `true`. Then run **Actions → Test and deploy to GitHub Pages → Run workflow**, or push a commit. Alternatively, `python scripts/github_pages.py --enable` uses the existing Git credential to enable Pages and that variable without printing or saving credentials. Visibility changes require the separate explicit `--make-public` flag; the script never changes account plans.
 
 Expected URL after a successful deployment: <https://iantonyjohn.github.io/flat_search/>.
 

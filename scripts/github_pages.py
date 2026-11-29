@@ -1,7 +1,7 @@
 """Enable/check GitHub Pages using existing Git credentials, without logging secrets.
 
 No credentials are created or persisted. Run with --enable once after pushing.
-The existing repository visibility is preserved; paid eligibility is never changed.
+Visibility is preserved unless --make-public is explicitly selected.
 """
 import argparse
 import json
@@ -17,6 +17,7 @@ REPOSITORY = "iantonyjohn/flat_search"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--enable", action="store_true")
+    parser.add_argument("--make-public", action="store_true", help="Publish the repository source and office coordinates; use only with the owner's explicit authorization")
     args = parser.parse_args()
     environment = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")
     credential = subprocess.run(["git", "credential", "fill"], input="protocol=https\nhost=github.com\n\n", text=True, capture_output=True, env=environment, timeout=30)
@@ -46,6 +47,12 @@ def main():
         print(f"GitHub repository access returned HTTP {status}.")
         return 1
     print(json.dumps({"repository": repo.get("full_name"), "visibility": repo.get("visibility"), "default_branch": repo.get("default_branch"), "can_administer": repo.get("permissions", {}).get("admin")}))
+    if args.make_public and repo.get("private"):
+        status, updated = api("", "PATCH", {"private": False})
+        if status != 200 or updated.get("private") is not False:
+            print(f"Visibility change failed with HTTP {status}.")
+            return 1
+        print("Repository visibility verified: public.")
     status, pages = api("/pages")
     if args.enable:
         if status == 404:
