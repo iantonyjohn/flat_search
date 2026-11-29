@@ -286,7 +286,9 @@ function download(name, contents, type = 'application/json') {
 function backupData() { return { type: 'FeatureCollection', metadata: { version: 1, exportedAt: new Date().toISOString(), config: state.config, datasetConfig: matchingConfig() ? state.datasetConfig : null }, features: allFeatures() }; }
 
 async function loadJSON(path) {
-  const response = await fetch(path);
+  // Revalidate our published datasets so an earlier empty file is not held
+  // in the HTTP cache. The service worker still provides offline fallback.
+  const response = await fetch(path, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Cannot load ${path}`);
   return response.json();
 }

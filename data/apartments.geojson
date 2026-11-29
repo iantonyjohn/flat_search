@@ -1,10 +1,1323 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "state": "not_generated",
-    "message": "Set your offices and run the pipeline to discover commute-scored apartments. You can start adding field pins now.",
-    "attribution": "© OpenStreetMap contributors; routing by openrouteservice",
-    "config": null
+    "state": "generated",
+    "generatedAt": "2026-11-29T12:57:34.535450+00:00",
+    "config": {
+      "officeA": {
+        "name": "Office A",
+        "lat": 10.109542696070704,
+        "lng": 76.35369480964638
+      },
+      "officeB": {
+        "name": "Office B",
+        "lat": 10.121548280031245,
+        "lng": 76.39469348487519
+      },
+      "profile": "driving-car",
+      "maxMinutes": 15,
+      "fairnessMinutes": 5
+    },
+    "candidateCount": 229,
+    "acceptedCount": 68,
+    "unreachableCount": 0,
+    "routingDirection": "apartment-to-office",
+    "traffic": "free-flow; no live traffic",
+    "attribution": "© OpenStreetMap contributors (ODbL); routing by openrouteservice / HeiGIT",
+    "message": "OSM candidates; rental availability and building use require field verification."
   },
-  "features": []
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3798668,
+          10.1179897
+        ]
+      },
+      "properties": {
+        "id": "osm:way:774616446",
+        "name": "royal castle",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 7.046333333333333,
+        "commuteB": 3.045666666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3629243,
+          10.1098685
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1013938041",
+        "name": "Apsara Apartment",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 3.485,
+        "commuteB": 7.435333333333333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3630716,
+          10.1098257
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1013968790",
+        "name": "Apsara Minor Apartment",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 3.5178333333333334,
+        "commuteB": 7.468166666666666
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3636009,
+          10.1097799
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1013937285",
+        "name": "puzhayoram Apartment",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 3.681,
+        "commuteB": 7.631333333333333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3629819,
+          10.1107205
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1013936416",
+        "name": "Periyar Residency",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 3.9571666666666667,
+        "commuteB": 7.9075
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3837243,
+          10.0877844
+        ]
+      },
+      "properties": {
+        "id": "osm:node:7496688144",
+        "name": "Olive Inn Apartment",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 8.263666666666667,
+        "commuteB": 7.5415
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3601819,
+          10.102094
+        ]
+      },
+      "properties": {
+        "id": "osm:way:798874936",
+        "name": "Orchid Grace Homes",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 4.647666666666667,
+        "commuteB": 8.402333333333333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3606314,
+          10.1197782
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1074246544",
+        "name": "Jeelani Sherief",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 6.353666666666667,
+        "commuteB": 8.5075
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3562239,
+          10.1222498
+        ]
+      },
+      "properties": {
+        "id": "osm:way:962663385",
+        "name": "Anvita Residency, Desom",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 5.624833333333333,
+        "commuteB": 8.945500000000001
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3566781,
+          10.1204761
+        ]
+      },
+      "properties": {
+        "id": "osm:way:962664258",
+        "name": "Petunia Tower, East Desom",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 6.029333333333333,
+        "commuteB": 9.117666666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3961458,
+          10.0901517
+        ]
+      },
+      "properties": {
+        "id": "osm:way:628750609",
+        "name": "sana residency",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 9.278666666666668,
+        "commuteB": 6.808333333333334
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.381117,
+          10.095221
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1026010738",
+        "name": "PAULSON K.A",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 9.388499999999999,
+        "commuteB": 7.162166666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3644244,
+          10.123398
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1285974758",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 8.085833333333333,
+        "commuteB": 9.467333333333332
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3601565,
+          10.0979146
+        ]
+      },
+      "properties": {
+        "id": "osm:node:14258620270",
+        "name": "Bethlehem Castle (Moothedath House)",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 5.492999999999999,
+        "commuteB": 9.529666666666666
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3803194,
+          10.0952056
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1026012119",
+        "name": "VINOD KANIYODICKAL",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 9.729000000000001,
+        "commuteB": 7.502666666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3509269,
+          10.1268503
+        ]
+      },
+      "properties": {
+        "id": "osm:way:845779458",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 4.829833333333334,
+        "commuteB": 9.740499999999999
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3639693,
+          10.0814017
+        ]
+      },
+      "properties": {
+        "id": "osm:way:575888181",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 7.213833333333333,
+        "commuteB": 9.853166666666668
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3586109,
+          10.0914774
+        ]
+      },
+      "properties": {
+        "id": "osm:way:894147826",
+        "name": "Abad Springfield Garden Villas",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 6.111833333333333,
+        "commuteB": 10.003333333333334
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4036134,
+          10.0892644
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455943508",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 10.012166666666667,
+        "commuteB": 6.697500000000001
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3717424,
+          10.1433278
+        ]
+      },
+      "properties": {
+        "id": "osm:way:962463365",
+        "name": "S N Flats, Kaprassery",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 7.4784999999999995,
+        "commuteB": 10.230833333333333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4078735,
+          10.0892039
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455941338",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 10.4765,
+        "commuteB": 6.2345
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4095685,
+          10.0894748
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455941705",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 10.630666666666666,
+        "commuteB": 6.079
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.411143,
+          10.0893408
+        ]
+      },
+      "properties": {
+        "id": "osm:node:7498711437",
+        "name": "Room For Rent",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 10.927333333333333,
+        "commuteB": 6.1113333333333335
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4045717,
+          10.0912251
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455943384",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.036,
+        "commuteB": 7.531166666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4090134,
+          10.0908347
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455942602",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.098166666666666,
+        "commuteB": 6.639666666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4088773,
+          10.0908136
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455942603",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.098166666666666,
+        "commuteB": 6.639666666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4087451,
+          10.0907976
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455942604",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.098166666666666,
+        "commuteB": 6.639666666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4084253,
+          10.0909464
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455942601",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.2905,
+        "commuteB": 6.953833333333334
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4087115,
+          10.0911298
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455942605",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.359333333333332,
+        "commuteB": 7.022666666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4156866,
+          10.088136
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455947126",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.541166666666667,
+        "commuteB": 6.7251666666666665
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4156113,
+          10.0878897
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455947128",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.571,
+        "commuteB": 6.755166666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4154132,
+          10.0880469
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455947127",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.593666666666667,
+        "commuteB": 6.777833333333334
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4118584,
+          10.0856103
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455946955",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.755166666666666,
+        "commuteB": 6.939333333333334
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4119894,
+          10.085471
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455946953",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.814333333333334,
+        "commuteB": 6.998333333333333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4119556,
+          10.0853279
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455946954",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.876166666666668,
+        "commuteB": 7.0601666666666665
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3511558,
+          10.0880082
+        ]
+      },
+      "properties": {
+        "id": "osm:way:801734375",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 7.427499999999999,
+        "commuteB": 11.955166666666665
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.411774,
+          10.0849048
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455946956",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.055333333333333,
+        "commuteB": 7.2395000000000005
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4116487,
+          10.0848774
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455946958",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.075,
+        "commuteB": 7.259
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3663251,
+          10.129297
+        ]
+      },
+      "properties": {
+        "id": "osm:way:803251851",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.183666666666666,
+        "commuteB": 10.72
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4118942,
+          10.0845675
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455946957",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.187666666666667,
+        "commuteB": 7.371666666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4265539,
+          10.0888334
+        ]
+      },
+      "properties": {
+        "id": "osm:way:619351097",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.373833333333332,
+        "commuteB": 7.557833333333334
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4260314,
+          10.0876449
+        ]
+      },
+      "properties": {
+        "id": "osm:way:619350487",
+        "name": "A. M Tower",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.374666666666666,
+        "commuteB": 7.558833333333333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3811946,
+          10.1606516
+        ]
+      },
+      "properties": {
+        "id": "osm:way:799147941",
+        "name": "Apple Studio Apartments",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.928833333333333,
+        "commuteB": 12.881166666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.349676,
+          10.0845523
+        ]
+      },
+      "properties": {
+        "id": "osm:way:799012760",
+        "name": "Kadathval Building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 8.088333333333333,
+        "commuteB": 12.9565
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4290051,
+          10.0865548
+        ]
+      },
+      "properties": {
+        "id": "osm:way:801696704",
+        "name": "Shwas Homes Epcot County",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.969,
+        "commuteB": 8.153
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3961686,
+          10.0758548
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1010268425",
+        "name": "Poramal SC Colony",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 13.2325,
+        "commuteB": 11.246666666666666
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4094811,
+          10.1390725
+        ]
+      },
+      "properties": {
+        "id": "osm:way:982046549",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 13.246833333333333,
+        "commuteB": 9.1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3862182,
+          10.1616805
+        ]
+      },
+      "properties": {
+        "id": "osm:way:799145328",
+        "name": "Bismi Tower, Nedumbassery",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.549333333333333,
+        "commuteB": 13.447166666666668
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4077351,
+          10.0785475
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1010269265",
+        "name": "Panchekkatt Colony",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 13.450166666666666,
+        "commuteB": 8.917166666666667
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3952312,
+          10.061707
+        ]
+      },
+      "properties": {
+        "id": "osm:node:7492238739",
+        "name": "SahebSk",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.461500000000001,
+        "commuteB": 13.521166666666666
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4232265,
+          10.0824261
+        ]
+      },
+      "properties": {
+        "id": "osm:way:619350467",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 13.577,
+        "commuteB": 8.761
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3979874,
+          10.0638967
+        ]
+      },
+      "properties": {
+        "id": "osm:node:8833323331",
+        "name": "Confident Villas",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.536166666666666,
+        "commuteB": 13.596
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3979992,
+          10.0580236
+        ]
+      },
+      "properties": {
+        "id": "osm:way:619589223",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 11.640166666666666,
+        "commuteB": 13.699833333333334
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3780522,
+          10.1593585
+        ]
+      },
+      "properties": {
+        "id": "osm:way:799153206",
+        "name": "Airlift Arcade",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 10.832666666666666,
+        "commuteB": 13.816833333333333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4259086,
+          10.0833225
+        ]
+      },
+      "properties": {
+        "id": "osm:way:619349150",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 13.863666666666667,
+        "commuteB": 9.047666666666666
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4394012,
+          10.0918682
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1009032704",
+        "name": "MUNDIANICK",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 13.894,
+        "commuteB": 9.078166666666668
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4369404,
+          10.0886518
+        ]
+      },
+      "properties": {
+        "id": "osm:way:626269071",
+        "name": "MY CASTLE",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.0915,
+        "commuteB": 9.2755
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4368195,
+          10.0850911
+        ]
+      },
+      "properties": {
+        "id": "osm:way:626206624",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.302666666666665,
+        "commuteB": 9.486666666666668
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4347001,
+          10.0860458
+        ]
+      },
+      "properties": {
+        "id": "osm:way:619362384",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.383833333333333,
+        "commuteB": 9.567833333333335
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.397442,
+          10.0557047
+        ]
+      },
+      "properties": {
+        "id": "osm:way:629187973",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.394333333333332,
+        "commuteB": 14.454
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4448318,
+          10.0915197
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1009033504",
+        "name": "K T TOWER",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.461333333333332,
+        "commuteB": 9.645333333333333
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3963478,
+          10.0571134
+        ]
+      },
+      "properties": {
+        "id": "osm:way:619590505",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.7145,
+        "commuteB": 14.774166666666668
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3997567,
+          10.077375
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1010268024",
+        "name": "Edathikkad SC Colony",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.865166666666665,
+        "commuteB": 12.062833333333334
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.3984818,
+          10.1630719
+        ]
+      },
+      "properties": {
+        "id": "osm:way:799267122",
+        "name": "Medows Regency",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 12.6025,
+        "commuteB": 14.871333333333332
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4151249,
+          10.0768158
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455945594",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.919,
+        "commuteB": 10.103166666666668
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4151181,
+          10.077045
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455945582",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.925333333333333,
+        "commuteB": 10.1095
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4151474,
+          10.0766616
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455945593",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.969333333333333,
+        "commuteB": 10.153500000000001
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.4152735,
+          10.0770802
+        ]
+      },
+      "properties": {
+        "id": "osm:way:1455945590",
+        "name": "Unnamed residential building",
+        "source": "osm",
+        "status": "to_visit",
+        "notes": "",
+        "commuteA": 14.995166666666668,
+        "commuteB": 10.179333333333334
+      }
+    }
+  ]
 }

@@ -12,6 +12,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -184,6 +185,21 @@ def overpass_query(zone):
 out center tags;'''
 
 
+def excluded_use(tags):
+    """Reject explicit non-rental uses caught by broad OSM/name matching."""
+    if tags.get("tourism") in {"hotel", "motel", "hostel", "guest_house", "camp_site", "caravan_site"}:
+        return True
+    if tags.get("amenity") in {"parking", "parking_entrance", "place_of_worship", "school", "college", "university", "hospital", "nursing_home", "social_facility"}:
+        return True
+    if tags.get("building") in {"hotel", "commercial", "retail", "office", "industrial", "school", "church", "hospital", "garage", "garages", "parking"}:
+        return True
+    # Some local hotel/hostel records are tagged only building=residential.
+    names = f"{tags.get('name', '')} {tags.get('name:en', '')}"
+    if re.search(r"\bapartments?\b", names, re.IGNORECASE):
+        return False
+    return bool(re.search(r"\b(hotel|fabhotel|motel|hostel|home\s*stay|guest\s*house|parking|convent|retirement\s+home|oyo)\b", names, re.IGNORECASE))
+
+
 def extract_candidates(data, zone):
     if not isinstance(data.get("elements"), list):
         raise RuntimeError("Overpass response has no elements array.")
@@ -195,6 +211,8 @@ def extract_candidates(data, zone):
             continue
         identifier = f"osm:{element['type']}:{element['id']}"
         tags = element.get("tags", {})
+        if excluded_use(tags):
+            continue
         name = tags.get("name:en") or tags.get("name") or "Unnamed residential building"
         candidates[identifier] = {
             "type": "Feature",

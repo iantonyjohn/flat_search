@@ -6,7 +6,7 @@ A mobile-first field notebook for finding an apartment between two offices. Plai
 
 - The map, editable offices, manual pins, visit forms, GPS, navigation, backups, and offline notebook are implemented.
 - `config.json` starts with the two office coordinates you supplied. Change them at any time in **Office settings**.
-- `data/apartments.geojson` intentionally starts empty. No apartments or commute times have been invented. Generate the actual dataset with a free ORS key using the steps below.
+- The published ORS/OSM dataset has **68 candidates that meet the configured commute limits**, selected from **229 residential candidates** after excluding identifiable hotels, hostels, parking areas, and other non-apartment uses. `data/apartments.geojson` contains the pins and `data/zone.geojson` contains their shared commute boundary. These are mapped buildings to investigate, not confirmed available rentals. Regenerate using the steps below after changing offices or commute settings.
 - Default assumptions: car routing, a **15-minute free-flow cap** to either office, and a **5-minute maximum difference**. These can all be changed. There is no live traffic and no dedicated motorcycle profile; car routing is only an approximation for two-wheelers.
 
 ## Use it in the field

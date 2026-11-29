@@ -79,6 +79,23 @@ class PipelineTests(unittest.TestCase):
         data = {"elements": [element, element, {"type": "node", "id": 2, "lat": 2, "lon": 2}]}
         self.assertEqual(len(extract_candidates(data, zone)), 1)
 
+    def test_nonresidential_name_matches_are_excluded_before_scoring(self):
+        zone = Polygon([(0, 0), (4, 0), (4, 4), (0, 4)])
+        tags = [
+            {"name": "Anna Residency", "tourism": "hotel"},
+            {"name": "Anna residency parking", "amenity": "parking"},
+            {"name": "Hotel JP Park", "building": "residential"},
+            {"name": "Green Enclave - Mens Hostel", "building": "residential"},
+            {"name": "Munnus Home Stay", "residential": "apartments"},
+            {"name": "Retirement Home", "building": "residential"},
+            {"name": "Apsara Apartment", "residential": "apartments"},
+            {"name": "Periyar Residency", "building": "apartments"},
+            {"name": "Hotel Road Apartments", "building": "apartments", "name:en": "Hotel Road Apartments"},
+        ]
+        data = {"elements": [{"type": "node", "id": i, "lat": 2, "lon": 2, "tags": tag} for i, tag in enumerate(tags)]}
+        actual = extract_candidates(data, zone)
+        self.assertEqual([f["properties"]["name"] for f in actual], ["Apsara Apartment", "Periyar Residency", "Hotel Road Apartments"])
+
     def test_bad_configuration_fails_before_network(self):
         config = copy.deepcopy(CONFIG)
         config["officeA"]["lat"] = None
